@@ -13,18 +13,18 @@ namespace Mission06_Nielson.Controllers
         {
             _context = temp;
         }
-        public IActionResult Index()
+        public IActionResult Index() //Home View
         {
             return View();
         }
 
-        public IActionResult AboutMe()
+        public IActionResult AboutMe() //About View
         {
             return View();
         }
 
         [HttpGet]
-        public IActionResult Movies()
+        public IActionResult Movies() //Get request for the movies page
         {
             return View();
         }
@@ -35,7 +35,7 @@ namespace Mission06_Nielson.Controllers
             _context.Movies.Add(response); //Add the record to the database
             _context.SaveChanges();
 
-            return View("Confirmation", response);
+            return View("Confirmation", response); //Send them to the Confirmation and tell them their movie was submitted
         }
     }
 }
