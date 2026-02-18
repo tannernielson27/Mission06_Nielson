@@ -10,7 +10,7 @@ using Mission06_Nielson.Models;
 namespace Mission06_Nielson.Migrations
 {
     [DbContext(typeof(MovieContext))]
-    [Migration("20260203221709_Initial")]
+    [Migration("20260211234304_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -34,15 +34,12 @@ namespace Mission06_Nielson.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Edited")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("LentTo")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Notes")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Rating")
@@ -58,7 +55,7 @@ namespace Mission06_Nielson.Migrations
 
                     b.HasKey("MovieId");
 
-                    b.ToTable("Movies");
+                    b.ToTable("MovieCollection");
                 });
 #pragma warning restore 612, 618
         }

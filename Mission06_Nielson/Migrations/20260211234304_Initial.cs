@@ -11,7 +11,7 @@ namespace Mission06_Nielson.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Movies",
+                name: "MovieCollection",
                 columns: table => new
                 {
                     MovieId = table.Column<int>(type: "INTEGER", nullable: false)
@@ -21,13 +21,13 @@ namespace Mission06_Nielson.Migrations
                     Year = table.Column<int>(type: "INTEGER", nullable: false),
                     Director = table.Column<string>(type: "TEXT", nullable: false),
                     Rating = table.Column<string>(type: "TEXT", nullable: false),
-                    Edited = table.Column<string>(type: "TEXT", nullable: false),
-                    LentTo = table.Column<string>(type: "TEXT", nullable: false),
-                    Notes = table.Column<string>(type: "TEXT", nullable: false)
+                    Edited = table.Column<string>(type: "TEXT", nullable: true),
+                    LentTo = table.Column<string>(type: "TEXT", nullable: true),
+                    Notes = table.Column<string>(type: "TEXT", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Movies", x => x.MovieId);
+                    table.PrimaryKey("PK_MovieCollection", x => x.MovieId);
                 });
         }
 
@@ -35,7 +35,7 @@ namespace Mission06_Nielson.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Movies");
+                name: "MovieCollection");
         }
     }
 }

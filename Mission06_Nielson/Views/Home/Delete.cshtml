@@ -1,0 +1,19 @@
+@*
+    Delete confirmation page - confirms before removing a movie from the database
+*@
+@{
+    ViewData["Title"] = "Delete Movie";
+}
+
+@model Movie
+
+<div class="alert alert-warning" role="alert">
+    <h2 class="alert-heading">Confirm Deletion</h2>
+    <p>Are you sure you want to delete <strong>@Model.Title</strong> (@Model.Year) from the collection?</p>
+    <hr />
+    <form method="post" class="d-inline">
+        <input type="hidden" asp-for="MovieId" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+    <a class="btn btn-secondary" asp-controller="Home" asp-action="MovieList">Cancel</a>
+</div>
